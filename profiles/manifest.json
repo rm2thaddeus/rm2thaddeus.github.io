@@ -1,0 +1,37 @@
+﻿[
+    {
+        "role":  "ai_architect",
+        "slug":  "ai-architect",
+        "title":  "ai architect",
+        "path":  "/profiles/ai-architect/",
+        "source":  "C:\\Users\\aitor\\Desktop\\Cv Narratives\\06-campaigns\\campaign-1\\build\\ai_architect\\cv.html"
+    },
+    {
+        "role":  "ai_product_owner",
+        "slug":  "ai-product-owner",
+        "title":  "ai product owner",
+        "path":  "/profiles/ai-product-owner/",
+        "source":  "C:\\Users\\aitor\\Desktop\\Cv Narratives\\06-campaigns\\campaign-1\\build\\ai_product_owner\\cv.html"
+    },
+    {
+        "role":  "foundry_data_platform_lead",
+        "slug":  "foundry-data-platform-lead",
+        "title":  "foundry data platform lead",
+        "path":  "/profiles/foundry-data-platform-lead/",
+        "source":  "C:\\Users\\aitor\\Desktop\\Cv Narratives\\06-campaigns\\campaign-1\\build\\foundry_data_platform_lead\\cv.html"
+    },
+    {
+        "role":  "genai_transformation_consultant",
+        "slug":  "genai-transformation-consultant",
+        "title":  "genai transformation consultant",
+        "path":  "/profiles/genai-transformation-consultant/",
+        "source":  "C:\\Users\\aitor\\Desktop\\Cv Narratives\\06-campaigns\\campaign-1\\build\\genai_transformation_consultant\\cv.html"
+    },
+    {
+        "role":  "life_sciences_data_ai",
+        "slug":  "life-sciences-data-ai",
+        "title":  "life sciences data ai",
+        "path":  "/profiles/life-sciences-data-ai/",
+        "source":  "C:\\Users\\aitor\\Desktop\\Cv Narratives\\06-campaigns\\campaign-1\\build\\life_sciences_data_ai\\cv.html"
+    }
+]

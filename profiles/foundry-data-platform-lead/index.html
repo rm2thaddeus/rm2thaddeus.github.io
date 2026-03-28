@@ -1,0 +1,659 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward Deployed Engineer | Aitor Patino Diaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1c26;
+  --muted: #56636b;
+  --accent: #1f4b6e;
+  --accent-2: #d08b3b;
+  --accent-soft: rgba(31, 75, 110, 0.08);
+  --paper: #ffffff;
+  --line: #dde3ea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: linear-gradient(150deg, #f4f6f8 0%, #eef1f4 55%, #ffffff 100%);
+  color: var(--ink);
+  font-family: "Work Sans", "Segoe UI", sans-serif;
+  line-height: 1.25;
+}
+.deck {
+  width: 210mm;
+  min-height: 297mm;
+}
+.deck {
+  max-width: 920px;
+  margin: 12px auto 16px;
+  padding: 18px 24px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.08);
+  position: relative;
+}
+.deck::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(31, 75, 110, 0.18);
+  pointer-events: none;
+}
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+}
+.name {
+  font-family: "Epilogue", sans-serif;
+  font-size: 38px;
+  margin: 0;
+}
+.role {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+.tagline {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+}
+.contact {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.header-right {
+  text-align: right;
+}
+.prescreen {
+  margin-top: 8px;
+  margin-left: auto;
+}
+.prescreen-button {
+  display: inline-block;
+  padding: 8px 12px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--accent);
+  border-radius: 4px;
+  border-bottom: none;
+}
+.section { margin-top: 10px; }
+.section--inline { margin-top: 12px; }
+.block--inline { margin-bottom: 8px; }
+.block--case-inline { margin-bottom: 8px; }
+.section h2 {
+  font-family: "Epilogue", sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.highlight {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+.card {
+  border-left: 4px solid var(--accent);
+  padding: 6px 10px;
+  background: #fcfdff;
+  margin-bottom: 6px;
+}
+ul { margin: 4px 0 0 16px; padding: 0; }
+li { margin: 3px 0; }
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 6px;
+}
+.tiles.tiles--compact {
+  grid-template-columns: 1fr;
+}
+.tile {
+  border: 1px solid var(--line);
+  padding: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 75, 110, 0.25);
+}
+a:hover {
+  color: var(--accent-2);
+}
+.footer-cta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.footer-cta a {
+  display: block;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 6px 6px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  border-bottom: none;
+}
+.footer-cta a:hover {
+  border-color: rgba(208, 139, 59, 0.55);
+}
+.section--footer { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { grid-template-columns: 1fr; }
+  .contact { text-align: left; }
+  .footer-cta { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .deck {
+    width: 194mm;
+    min-height: 281mm;
+    margin: 0;
+    padding: 6mm;
+    border: none;
+    box-shadow: none;
+  }
+  .deck::after { content: none; }
+
+  .header {
+    display: table !important;
+    width: 100%;
+  }
+  .header > div {
+    display: table-cell !important;
+    vertical-align: top;
+  }
+  .header > div:last-child {
+    width: 60mm;
+  }
+
+  .grid {
+    display: table !important;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+  }
+  .grid > div {
+    display: table-cell !important;
+    width: 130mm;
+    padding-right: 4mm;
+    vertical-align: top;
+  }
+  .grid > aside {
+    display: table-cell !important;
+    width: 60mm;
+    vertical-align: top;
+  }
+
+  .tiles {
+    display: block !important;
+  }
+  .tile { display: block; margin-bottom: 2mm; }
+  .footer-cta {
+    display: table !important;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+  }
+  .footer-cta a {
+    display: table-cell !important;
+    width: 33%;
+    white-space: nowrap;
+  }
+
+  .section, .block, .card, .tile, .highlight, .header, .footer-cta {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .section h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .name { font-size: 32px; }
+  .section h2 { font-size: 13px; }
+  .tile { font-size: 11px; }
+  .block--education { font-size: 11px; }
+  .block--education .card { padding: 4px 8px; }
+}
+@page { size: A4; margin: 8mm; }
+.return-home-wrap {
+  width: min(920px, calc(100vw - 24px));
+  margin: 18px auto 0;
+}
+.return-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.9);
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media print {
+  .return-home-wrap { display: none; }
+}
+</style>
+</head>
+<body>
+  <div class="return-home-wrap"><a class="return-home" href="/">Back to portfolio</a></div>
+  <main class="deck" id="cv-root"></main>
+  <script>
+    (function () {
+      const payload = {"density_preset":null,"header":{"contact":[{"label":"Strasbourg, France"},{"href":"tel:+33782162264","label":"+33 7 82 16 22 64"},{"href":"mailto:aitorpatinodiaz@gmail.com","label":"aitorpatinodiaz@gmail.com"},{"href":"https://linkedin.com/in/aitorp/","label":"linkedin.com/in/aitorp/"}],"name":"Aitor Patino Diaz","role":"Forward Deployed Engineer","tagline":"Data Products - Governance - Operational ROI"},"layout":{"blocks":[{"block_id":"header","order":10,"placement":"main.full"},{"block_id":"summary","order":20,"placement":"main.full"},{"block_id":"experience","order":30,"placement":"main.left"},{"block_id":"case_snapshot","order":30,"placement":"anchor.experience.right","priority":0},{"block_id":"skills","order":30,"placement":"sidebar.right"},{"block_id":"selected_projects","order":40,"placement":"main.left"},{"block_id":"education","order":40,"placement":"sidebar.right"},{"block_id":"footer_cta","order":90,"placement":"main.full"}],"bullet_caps":{"experience":null,"micro_apps":4,"projects":2},"density_preset":null,"portfolio_mode":null,"section_priority":null},"portfolio_mode":null,"section_priority":null,"sections":{"case_snapshot":{"items":[{"value":"Tech: Palantir Foundry, Tableau"},{"value":"11+ teams and multi-region coverage"},{"value":"EUR 500k recovered via data quality remediation"},{"value":"KPI redefinition, assistant rollout"}],"placement":"left","title":"Case Snapshot"},"education":{"items":[{"dates":"2018 - 2021","degree":"PhD - Synthetic Biology","org":"Universita degli Studi di Roma, Tor Vergata"},{"dates":"2016 - 2018","degree":"Masters - Analytical Chemistry","org":"Universite Toulouse III Paul Sabatier"},{"dates":"2010 - 2014","degree":"Bachelor - Chemistry","org":"Universidad de Los Andes"}],"title":"Education"},"experience":{"items":[{"bullets":[{"text":"Defined KPI logic and dashboards used across 11 teams and multiple regions.","url":"https://linkedin.com/in/aitorp/"},{"text":"Conceived a Foundry data product unifying Technical Services and Finance records to establish shared KPIs.","url":"https://linkedin.com/in/aitorp/"},{"text":"Recovered EUR 500k via data quality remediation and process automation.","url":"https://linkedin.com/in/aitorp/"},{"text":"Built a retrieval pipeline joining Foundry tables and Salesforce cases; deployed an internal assistant with feedback capture to improve case resolution.","url":"https://rm2thaddeus.github.io/promptgramming/"}],"dates":"Jun 2022 - Apr 2025","location":"Strasbourg, France","org":"Merck Life Sciences","title":"Data and AI Lead - Filtration Consultant"},{"bullets":[{"text":"Delivered 4 of 7 key EU project milestones during tenure."},{"text":"Collaborated with top European research institutions to deliver project outcomes."}],"dates":"Jun 2021 - Jun 2022","location":"Trento, Italy","org":"Universita degli Studi di Trento","title":"Marie Curie Fellow - ACDC EU project (FP7)"}],"title":"Relevant Engagement Experience"},"footer":{"items":[{"href":"https://scholar.google.co.ve/citations?user=FFGALkQAAAAJ&hl=en","label":"Scholar"},{"href":"https://github.com/rm2thaddeus","label":"GitHub"},{"href":"https://chatgpt.com/g/g-6979e54f91b88191a17f119b37b24438-clearance","label":"Talk to my AI"}],"title":"Connect"},"micro_apps":{"items":[{"text":"Cortexus: 41 assistants deployed for 10 users; build a custom GPT in under 10 minutes.","url":"https://chatgpt.com/g/g-HMbi7hVLd-cortexus"},{"text":"AI-Thor: planning and insight assistant used by 196 users with 1,000+ messages.","url":"https://chatgpt.com/g/g-ZCd2v1FNw-ai-thor"},{"text":"Codyssey: 139 users completed 857 tasks in regulated environments.","url":"https://chatgpt.com/g/g-OoVYdjIh0-codyssey"},{"text":"Promptfessor: 196 users, 493 conversations accelerating prompt design.","url":"https://chatgpt.com/g/g-jq5mdQueS-promptfessor"}],"title":"Selected Projects"},"skills":{"groups":[{"items":[{"text":"Palantir Foundry"},{"text":"Data Product Ownership"},{"text":"Data Governance"},{"text":"Python / SQL"},{"text":"Tableau / PowerBI"},{"text":"Salesforce"},{"text":"Agile Practices"}],"label":"Core"},{"items":[{"text":"Spanish"},{"text":"English"},{"text":"French"},{"text":"Italian"}],"label":"Languages"}],"title":"Core Skills"},"summary":{"text":"Palantir Foundry platform owner for Technical Services, delivering data products from integration to insight and enabling AI adoption. Supported 11+ teams across multiple regions, with workflows covering 4,000+ annual interventions.","title":"Executive Summary"}}};
+      if (!payload || !payload.header) return;
+
+      const root = document.getElementById("cv-root");
+      if (!root) return;
+
+      const sections = payload.sections || {};
+
+      const el = (tag, className) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        return node;
+      };
+
+      const formatItem = (item) => {
+        if (item && typeof item === "object") {
+          if (item.html) return item.html;
+          const label = item.label || item.text || item.value || "";
+          const href = item.href || item.url;
+          if (href) {
+            const safeLabel = label || href;
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer">${safeLabel}</a>`;
+          }
+          return label;
+        }
+        return String(item ?? "");
+      };
+
+      const renderHeader = () => {
+        const header = el("header", "header");
+
+        const left = el("div");
+        const role = el("p", "role");
+        role.textContent = payload.header.role || "";
+        const name = el("h1", "name");
+        name.textContent = payload.header.name || "";
+        const tagline = el("div", "tagline");
+        tagline.textContent = payload.header.tagline || "";
+        left.appendChild(role);
+        left.appendChild(name);
+        left.appendChild(tagline);
+
+        const right = el("div", "header-right");
+        const contact = el("div", "contact");
+        contact.innerHTML = (payload.header.contact || []).map(formatItem).join("<br>");
+        right.appendChild(contact);
+
+        if (payload.header.prescreen) {
+          const prescreen = el("div", "prescreen");
+          if (typeof payload.header.prescreen === "string") {
+            prescreen.textContent = payload.header.prescreen;
+          } else {
+            const label = payload.header.prescreen.label || "Pre-screen";
+            const href = payload.header.prescreen.href || payload.header.prescreen.url || "#";
+            prescreen.innerHTML = `<a class="prescreen-button" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          }
+          right.appendChild(prescreen);
+        }
+
+        header.appendChild(left);
+        header.appendChild(right);
+        return header;
+      };
+
+      const renderSummary = () => {
+        const section = el("section", "section");
+        const title = el("h2");
+        title.textContent = sections.summary?.title || "Executive Summary";
+        const box = el("div", "highlight");
+        box.textContent = sections.summary?.text || "";
+        section.appendChild(title);
+        section.appendChild(box);
+        return section;
+      };
+
+      const renderExperience = ({ inlineCaseSnapshot } = {}) => {
+        const block = el("div", "block block--experience");
+
+        const title = el("h2");
+        title.textContent = sections.experience?.title || "Relevant Engagement Experience";
+        block.appendChild(title);
+
+        const container = el("div");
+        const experiences = sections.experience?.items || [];
+
+        const caseEl = inlineCaseSnapshot ? renderCaseSnapshot({ inline: true }) : null;
+        let injected = false;
+
+        experiences.forEach((exp, idx) => {
+          const card = el("div", "card");
+          const headerLine = `<strong>${exp.title || ""}</strong><br>${exp.org || ""}${exp.location ? ", " + exp.location : ""}${exp.dates ? " | " + exp.dates : ""}`;
+          const bullets = (exp.bullets || []).map((b) => `<li>${formatItem(b)}</li>`).join("");
+          card.innerHTML = `${headerLine}<ul>${bullets}</ul>`;
+          container.appendChild(card);
+
+          if (!injected && idx === 0 && caseEl) {
+            caseEl.classList.add("block--inline");
+            container.appendChild(caseEl);
+            injected = true;
+          }
+        });
+
+        if (!experiences.length && caseEl) {
+          caseEl.classList.add("block--inline");
+          container.appendChild(caseEl);
+        }
+
+        block.appendChild(container);
+        return block;
+      };
+
+      const renderSkills = () => {
+        const groups = sections.skills?.groups || [];
+        if (!groups.length) return null;
+
+        const block = el("div", "block block--skills");
+        const title = el("h2");
+        title.textContent = sections.skills?.title || "Core Skills";
+        block.appendChild(title);
+
+        const primaryCard = el("div", "card");
+        primaryCard.innerHTML = (groups[0]?.items || []).map(formatItem).join(", ");
+        block.appendChild(primaryCard);
+
+        const secondaryHtml = groups
+          .slice(1)
+          .map((group) => {
+            const label = group.label ? `<strong>${group.label}</strong><br>` : "";
+            return `${label}${(group.items || []).map(formatItem).join(", ")}`;
+          })
+          .join("<br>");
+
+        if (secondaryHtml.trim()) {
+          const secondaryCard = el("div", "card");
+          secondaryCard.innerHTML = secondaryHtml;
+          block.appendChild(secondaryCard);
+        }
+
+        return block;
+      };
+
+      const renderEducation = () => {
+        const items = sections.education?.items || [];
+        if (!items.length) return null;
+
+        const block = el("div", "block block--education");
+        const title = el("h2");
+        title.textContent = sections.education?.title || "Education";
+        block.appendChild(title);
+
+        items.forEach((ed) => {
+          const card = el("div", "card");
+          card.innerHTML = `<strong>${ed.degree || ""}</strong><br>${ed.org || ""}${ed.dates ? " | " + ed.dates : ""}`;
+          block.appendChild(card);
+        });
+
+        return block;
+      };
+
+      const renderSelectedProjects = () => {
+        const items = sections.micro_apps?.items || [];
+        if (!items.length) return null;
+
+        const block = el("div", "block block--projects");
+        const title = el("h2");
+        title.textContent = sections.micro_apps?.title || "Selected Projects";
+        block.appendChild(title);
+
+        const card = el("div", "card");
+        const ul = el("ul");
+        ul.innerHTML = items.map((i) => `<li>${formatItem(i)}</li>`).join("");
+        card.appendChild(ul);
+        block.appendChild(card);
+
+        return block;
+      };
+
+      const renderCaseSnapshot = ({ inline = false, fullWidth = false, compact = false } = {}) => {
+        const items = sections.case_snapshot?.items || [];
+        if (!items.length) return null;
+
+        const container = fullWidth ? el("section", "section") : el("div", "block block--case");
+        if (inline && !fullWidth) container.classList.add("block--case-inline");
+
+        const title = el("h2");
+        title.textContent = sections.case_snapshot?.title || "Case Snapshot";
+        container.appendChild(title);
+
+        const tiles = el("div", "tiles");
+        if (compact) tiles.classList.add("tiles--compact");
+
+        tiles.innerHTML = items
+          .map((tile) => {
+            const text = tile.value || tile.label || "";
+            if (tile.url) {
+              return `<div class="tile"><a href="${tile.url}" target="_blank" rel="noopener noreferrer">${text}</a></div>`;
+            }
+            return `<div class="tile">${text}</div>`;
+          })
+          .join("");
+
+        container.appendChild(tiles);
+        return container;
+      };
+
+      const renderFooter = () => {
+        const footer = sections.footer || {};
+        const items = footer.items || [];
+        if (!items.length) return null;
+
+        const section = el("footer", "section section--footer");
+        if (footer.title !== null) {
+          const title = el("h2");
+          title.textContent = footer.title || "Connect";
+          section.appendChild(title);
+        }
+
+        const grid = el("div", "footer-cta");
+        grid.innerHTML = items
+          .map((i) => {
+            const label = i?.label || i?.text || i?.value || i?.href || i?.url || "";
+            const href = i?.href || i?.url || "#";
+            return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+          })
+          .join("");
+
+        section.appendChild(grid);
+        return section;
+      };
+
+      const defaultLayoutBlocks = () => {
+        const legacy = (sections.case_snapshot?.placement || "full").toLowerCase();
+        const caseBlock =
+          legacy === "right"
+            ? { block_id: "case_snapshot", placement: "sidebar.right", order: 30 }
+            : legacy === "left"
+              ? { block_id: "case_snapshot", placement: "main.left", order: 30 }
+              : { block_id: "case_snapshot", placement: "main.full", order: 35 };
+
+        return [
+          { block_id: "header", placement: "main.full", order: 10 },
+          { block_id: "summary", placement: "main.full", order: 20 },
+          { block_id: "experience", placement: "main.left", order: 30 },
+          { block_id: "skills", placement: "sidebar.right", order: 30 },
+          caseBlock,
+          { block_id: "selected_projects", placement: "main.left", order: 40 },
+          { block_id: "education", placement: "sidebar.right", order: 40 },
+          { block_id: "footer_cta", placement: "main.full", order: 90 },
+        ];
+      };
+
+      const normalizeBlocks = (blocks) => {
+        const allowedIds = new Set([
+          "header",
+          "summary",
+          "experience",
+          "case_snapshot",
+          "skills",
+          "education",
+          "selected_projects",
+          "footer_cta",
+        ]);
+        const allowedPlacements = new Set(["main.left", "sidebar.right", "main.full", "inline.experience", "anchor.experience.right"]);
+
+        return (Array.isArray(blocks) ? blocks : [])
+          .filter((b) => b && allowedIds.has(b.block_id) && allowedPlacements.has(b.placement))
+          .map((b, idx) => ({
+            block_id: b.block_id,
+            placement: b.placement,
+            order: Number.isFinite(b.order) ? b.order : 0,
+            priority: Number.isFinite(b.priority) ? b.priority : 99,
+            __idx: idx,
+          }))
+          .sort((a, b) => (a.order - b.order) || (a.__idx - b.__idx));
+      };
+
+      const blocks = normalizeBlocks(payload.layout?.blocks);
+      const layoutBlocks = blocks.length ? blocks : normalizeBlocks(defaultLayoutBlocks());
+
+      // Group by order (rows)
+      const rows = [];
+      for (const b of layoutBlocks) {
+        const last = rows[rows.length - 1];
+        if (!last || last.order !== b.order) {
+          rows.push({ order: b.order, blocks: [b] });
+        } else {
+          last.blocks.push(b);
+        }
+      }
+
+      const renderRow = (rowBlocks) => {
+        const hasFull = rowBlocks.some((b) => b.placement === "main.full");
+        if (hasFull) {
+          rowBlocks
+            .filter((b) => b.placement === "main.full")
+            .forEach((b) => {
+              const node = renderBlock(b, { fullWidth: true });
+              if (node) root.appendChild(node);
+            });
+          return;
+        }
+
+        const row = el("section", "section grid");
+        const mainCol = el("div");
+        const sideCol = el("aside");
+        row.appendChild(mainCol);
+        row.appendChild(sideCol);
+
+        const inlineCase = rowBlocks.find(
+          (b) => b.block_id === "case_snapshot" && b.placement === "inline.experience"
+        );
+
+        const mainBlocks = [];
+        const sideBlocks = [];
+
+        rowBlocks.forEach((b) => {
+          if (b.placement === "inline.experience") return;
+          if (b.placement === "main.left") mainBlocks.push(b);
+          if (b.placement === "sidebar.right" || b.placement === "anchor.experience.right") sideBlocks.push(b);
+        });
+
+        mainBlocks.forEach((b) => {
+          const node = renderBlock(b, { inlineCaseSnapshot: inlineCase, fullWidth: false });
+          if (node) mainCol.appendChild(node);
+        });
+
+        sideBlocks
+          .slice()
+          .sort((a, b) => (a.priority - b.priority) || (a.__idx - b.__idx))
+          .forEach((b) => {
+            const node = renderBlock(b, { inlineCaseSnapshot: inlineCase, fullWidth: false });
+            if (node) sideCol.appendChild(node);
+          });
+
+        // If inline case was requested but no Experience block was rendered in this row, render it as a normal block in main.
+        if (inlineCase && !mainCol.querySelector('.block--experience')) {
+          const fallback = renderCaseSnapshot({ inline: false, fullWidth: false });
+          if (fallback) mainCol.appendChild(fallback);
+        }
+
+        // Avoid empty rows.
+        if (!mainCol.childNodes.length && !sideCol.childNodes.length) return;
+
+        root.appendChild(row);
+      };
+
+      const renderBlock = (block, { inlineCaseSnapshot, fullWidth } = {}) => {
+        switch (block.block_id) {
+          case "header":
+            return renderHeader();
+          case "summary":
+            return renderSummary();
+          case "experience":
+            return renderExperience({ inlineCaseSnapshot });
+          case "case_snapshot":
+            if (block.placement === "inline.experience") return null;
+            return renderCaseSnapshot({
+              inline: false,
+              fullWidth: Boolean(fullWidth),
+              compact: block.placement === "sidebar.right" || block.placement === "anchor.experience.right",
+            });
+          case "skills":
+            return renderSkills();
+          case "education":
+            return renderEducation();
+          case "selected_projects":
+            return renderSelectedProjects();
+          case "footer_cta":
+            return renderFooter();
+          default:
+            return null;
+        }
+      };
+
+      // Render in row order.
+      rows.forEach((r) => renderRow(r.blocks));
+    })();
+  </script>
+</body>
+</html>
+
+
