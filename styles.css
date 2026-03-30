@@ -198,6 +198,8 @@ a {
 .button:hover,
 .profile-card:hover,
 .proof-card:hover,
+.story-card:hover,
+.impact-card:hover,
 .assistant-card:hover,
 .principle-card:hover {
   transform: translateY(-3px);
@@ -220,6 +222,8 @@ a {
 .signal-card,
 .profile-card,
 .proof-card,
+.story-card,
+.impact-card,
 .assistant-card,
 .principle-card {
   border: 1px solid var(--line);
@@ -235,6 +239,7 @@ a {
 .panel-label,
 .signal-kicker,
 .profile-tag,
+.story-kicker,
 .assistant-type,
 .proof-index {
   display: inline-flex;
@@ -249,6 +254,12 @@ a {
 .proof-index,
 .assistant-type {
   color: var(--clay);
+}
+
+.panel-copy {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
 }
 
 .impact-list {
@@ -323,6 +334,67 @@ a {
 .section-heading h2 {
   max-width: 13ch;
   font-size: clamp(2.3rem, 4.2vw, 4.4rem);
+}
+
+.story-grid,
+.impact-grid,
+.recruiter-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.story-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.story-card,
+.impact-card {
+  padding: 22px;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.story-kicker {
+  color: var(--teal);
+}
+
+.story-card:nth-child(1) {
+  background: linear-gradient(165deg, rgba(17, 121, 111, 0.12), rgba(255, 255, 255, 0.55));
+}
+
+.story-card:nth-child(2) {
+  background: linear-gradient(165deg, rgba(182, 87, 52, 0.1), rgba(255, 255, 255, 0.55));
+}
+
+.story-card h3,
+.impact-card h3,
+.recruiter-panel h3 {
+  margin: 18px 0 10px;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+}
+
+.story-card p,
+.impact-card p,
+.recruiter-panel p {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.impact-grid {
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.impact-card {
+  grid-column: span 4;
+}
+
+.impact-card-featured {
+  grid-column: span 6;
+  background:
+    linear-gradient(145deg, rgba(17, 121, 111, 0.12), transparent 48%),
+    linear-gradient(160deg, rgba(182, 87, 52, 0.12), transparent 74%),
+    rgba(255, 255, 255, 0.68);
 }
 
 .profile-grid {
@@ -421,6 +493,27 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.recruiter-heading h2 {
+  max-width: 11ch;
+}
+
+.recruiter-panel {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(160deg, rgba(17, 121, 111, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.64);
+  box-shadow: 0 12px 28px rgba(18, 33, 42, 0.06);
+}
+
+.recruiter-panel h3,
+.recruiter-panel p {
+  margin-top: 0;
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
@@ -463,12 +556,15 @@ a {
   .hero,
   .site-footer,
   .signal-band,
+  .story-grid,
+  .recruiter-panel,
   .assistant-grid,
   .principle-grid {
     grid-template-columns: 1fr;
   }
 
   .profile-grid,
+  .impact-grid,
   .proof-grid {
     grid-template-columns: 1fr;
   }
@@ -479,6 +575,8 @@ a {
   .profile-card:nth-child(3),
   .profile-card:nth-child(4),
   .profile-card:nth-child(5),
+  .impact-card,
+  .impact-card-featured,
   .proof-card,
   .proof-card-featured {
     grid-column: auto;
@@ -507,6 +605,13 @@ a {
 
   .hero {
     padding-top: 64px;
+  }
+
+  .story-card,
+  .impact-card,
+  .proof-card,
+  .recruiter-panel {
+    padding: 20px;
   }
 
   .impact-list li {
